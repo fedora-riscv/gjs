@@ -1,6 +1,6 @@
 Name:           gjs
 Version:        0.5
-Release:        1%{?dist}
+Release:        1.0.20100311git7d572c6b%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 Group:          System Environment/Libraries
@@ -10,10 +10,16 @@ Group:          System Environment/Libraries
 # Stack printer (gjs/stack.c)
 License:        MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:            http://live.gnome.org/Gjs/
-Source0:        ftp://ftp.gnome.org/pub/GNOME/sources/%{name}/0.5/%{name}-%{version}.tar.bz2
+#VCS:           git:git://git.gnome.org/gjs
+Source0:        gjs-0.5git7d572c6b.tar.bz2
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildRequires: xulrunner-devel
+BuildRequires: libtool
+BuildRequires: automake
+BuildRequires: autoconf
+BuildRequires: gnome-common
+BuildRequires: intltool
 BuildRequires: gobject-introspection-devel
 BuildRequires: dbus-glib-devel
 BuildRequires: pkgconfig
@@ -33,10 +39,10 @@ Requires: pkgconfig
 Files for development with %{name}.
 
 %prep
-%setup -q
+%setup -q -n gjs-0.5git7d572c6b
 
 %build
-%configure --disable-static
+./autogen.sh && %configure --disable-static
 # Remove rpath as per https://fedoraproject.org/wiki/Packaging/Guidelines#Beware_of_Rpath
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
 sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
@@ -79,6 +85,10 @@ rm -rf %{buildroot}
 %{_libdir}/*.so
 
 %changelog
+* Thu Mar 11 2010 Colin Walters <walters@verbum.org> 0.5-1.0.20100311git7d572c6b
+- Add VCS key
+- New snapshot
+
 * Sat Feb 20 2010 Peter Robinson <pbrobinson@gmail.com> 0.5-1
 - New upstream 0.5 release
 
