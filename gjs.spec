@@ -1,6 +1,6 @@
 Name:           gjs
 Version:        0.5
-Release:        1.0.20100311git7d572c6b%{?dist}
+Release:        2.0.20100311git7d572c6b%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 Group:          System Environment/Libraries
@@ -85,6 +85,9 @@ rm -rf %{buildroot}
 %{_libdir}/*.so
 
 %changelog
+* Thu Mar 11 2010 Colin Walters <walters@verbum.org> - 0.5-2.0.20100311git7d572c6b
+- rebuilt
+
 * Thu Mar 11 2010 Colin Walters <walters@verbum.org> 0.5-1.0.20100311git7d572c6b
 - Add VCS key
 - New snapshot
