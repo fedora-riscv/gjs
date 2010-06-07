@@ -1,6 +1,6 @@
 Name:           gjs
 Version:        0.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 Group:          System Environment/Libraries
@@ -11,6 +11,8 @@ Group:          System Environment/Libraries
 License:        MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:            http://live.gnome.org/Gjs/
 #VCS:           git://git.gnome.org/gjs
+# Cherrypicked from upstream vcs
+Patch1: dbus-Remove-additional-incorrect-variant-in-GetAll.patch
 Source0:        ftp://ftp.gnome.org/pub/GNOME/sources/%{name}/%{version}/%{name}-%{version}.tar.bz2
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -35,6 +37,7 @@ Files for development with %{name}.
 
 %prep
 %setup -q
+%patch1 -p1
 
 %build
 %configure --disable-static
@@ -80,6 +83,9 @@ rm -rf %{buildroot}
 %{_libdir}/*.so
 
 %changelog
+* Mon Jun 07 2010 Colin Walters <walters@verbum.org> 0.6-2
+- Add patch which fixes gnome-shell message tray
+
 * Wed Mar 24 2010 Peter Robinson <pbrobinson@gmail.com> 0.6-1
 - New upstream 0.6 stable release
 

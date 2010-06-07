@@ -1,0 +1,60 @@
+From d2c93adb9f4993053b5b911814a85b7a92ebc57b Mon Sep 17 00:00:00 2001
+From: Colin Walters <walters@verbum.org>
+Date: Thu, 3 Jun 2010 17:54:41 -0400
+Subject: [PATCH] [dbus] Remove additional incorrect variant in GetAll
+
+The code in GetAll was giving "v" as the signature to conform
+individual property values to, and ignoring the specified property
+signature, which is wrong.
+
+Instead, open a variant container, and pass the correct signature
+when formatting a value.
+
+https://bugzilla.gnome.org/show_bug.cgi?id=619975
+---
+ modules/dbus-exports.c |   13 ++++++++++---
+ 1 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/modules/dbus-exports.c b/modules/dbus-exports.c
+index fcb0393..5bff0b2 100644
+--- a/modules/dbus-exports.c
++++ b/modules/dbus-exports.c
+@@ -1144,6 +1144,7 @@ handle_get_all_properties(JSContext      *context,
+             jsval property_val;
+             PropertyDetails details;
+             DBusMessageIter entry_iter;
++            DBusMessageIter entry_value_iter;
+             DBusSignatureIter sig_iter;
+             jsval value;
+ 
+@@ -1191,18 +1192,24 @@ handle_get_all_properties(JSContext      *context,
+             dbus_message_iter_append_basic(&entry_iter, DBUS_TYPE_STRING,
+                                            &details.name);
+ 
+-            property_details_clear(&details);
+ 
+-            dbus_signature_iter_init(&sig_iter, "v");
+-            if (!gjs_js_one_value_to_dbus(context, value, &entry_iter,
++            dbus_message_iter_open_container(&entry_iter, DBUS_TYPE_VARIANT,
++                                             details.signature, &entry_value_iter);
++
++            dbus_signature_iter_init(&sig_iter, details.signature);
++            if (!gjs_js_one_value_to_dbus(context, value, &entry_value_iter,
+                                           &sig_iter)) {
++                dbus_message_iter_abandon_container(&entry_iter, &entry_value_iter);
+                 JS_RemoveRoot(context, &value);
++                property_details_clear(&details);
+                 goto js_exception;
+             }
++            dbus_message_iter_close_container(&entry_iter, &entry_value_iter);
+ 
+             JS_RemoveRoot(context, &value);
+ 
+             dbus_message_iter_close_container(&dict_iter, &entry_iter);
++            property_details_clear(&details);
+         }
+     }
+ 
+-- 
+1.7.0.1
+
