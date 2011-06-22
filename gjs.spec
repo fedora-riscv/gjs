@@ -1,8 +1,8 @@
-%global gecko_version 2.0.1
+%global gecko_version 5.0
 
 Name:           gjs
 Version:        0.7.14
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 Group:          System Environment/Libraries
@@ -91,6 +91,9 @@ rm -rf %{buildroot}
 %{_libdir}/*.so
 
 %changelog
+* Wed Jun 22 2011 Jan Horak <jhorak@redhat.com> - 0.7.14-4
+- Rebuild against newer gecko
+
 * Thu Apr 28 2011 Christopher Aillon <caillon@redhat.com> - 0.7.14-3
 - Rebuild against newer gecko
 
