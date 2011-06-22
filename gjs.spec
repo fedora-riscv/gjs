@@ -2,7 +2,7 @@
 
 Name:           gjs
 Version:        0.7.14
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 Group:          System Environment/Libraries
@@ -16,7 +16,9 @@ URL:            http://live.gnome.org/Gjs/
 Source0:        ftp://ftp.gnome.org/pub/GNOME/sources/%{name}/%{version}/%{name}-%{version}.tar.bz2
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
-BuildRequires: gecko-devel-unstable = %{gecko_version}
+Patch1: gjs-0.7.14-js185-backport.patch
+
+BuildRequires: js-devel
 BuildRequires: gobject-introspection-devel >= 0.10.1
 BuildRequires: readline-devel
 BuildRequires: dbus-glib-devel
@@ -24,12 +26,6 @@ BuildRequires: intltool
 BuildRequires: pkgconfig
 # Bootstrap requirements
 BuildRequires: gtk-doc gnome-common
-
-# This will have to be updated every time xulrunner changes version.
-# A better fix would be to get all of Fedora's spidermonkey consumers
-# to not depend on xulrunner.  See 
-# https://bugzilla.mozilla.org/show_bug.cgi?id=618381
-Requires: gecko-libs%{?_isa} = %{gecko_version}
 
 %description
 Gjs allows using GNOME libraries from Javascript. It's based on the
@@ -47,6 +43,7 @@ Files for development with %{name}.
 
 %prep
 %setup -q
+%patch1 -p1
 
 %build
 (if ! test -x configure; then NOCONFIGURE=1 ./autogen.sh; fi;
@@ -91,8 +88,9 @@ rm -rf %{buildroot}
 %{_libdir}/*.so
 
 %changelog
-* Wed Jun 22 2011 Jan Horak <jhorak@redhat.com> - 0.7.14-4
-- Rebuild against newer gecko
+* Wed Jun 22 2011 Colin Walters <walters@verbum.org> - 0.7.14-5
+- Backport patch to compile/run against js 1.8.5
+- Drop dependency on gecko, add one on standalone js
 
 * Thu Apr 28 2011 Christopher Aillon <caillon@redhat.com> - 0.7.14-3
 - Rebuild against newer gecko
