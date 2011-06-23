@@ -21,6 +21,7 @@ Patch1: gjs-0.7.14-js185-backport.patch
 
 BuildRequires: js-devel
 BuildRequires: gobject-introspection-devel >= 0.10.1
+BuildRequires: cairo-devel
 BuildRequires: readline-devel
 BuildRequires: dbus-glib-devel
 BuildRequires: intltool
@@ -94,6 +95,7 @@ rm -rf %{buildroot}
 
 %changelog
 * Thu Jun 23 2011 Colin Walters <walters@verbum.org> - 0.7.14-6
+- BR cairo-devel, previously gecko pulled it in I guess
 - Rerun autotools
 - Include autogen.sh since it's missing from gjs tarball
 
