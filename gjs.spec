@@ -16,6 +16,7 @@ URL:            http://live.gnome.org/Gjs/
 Source0:        ftp://ftp.gnome.org/pub/GNOME/sources/%{name}/%{version}/%{name}-%{version}.tar.bz2
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
+Source1: autogen.sh
 Patch1: gjs-0.7.14-js185-backport.patch
 
 BuildRequires: js-devel
@@ -48,6 +49,8 @@ Files for development with %{name}.
 %build
 # We're patching configure, rerun autotools
 rm -f configure
+cp -f %{SOURCE1} .
+chmod a+x ./autogen.sh
 (if ! test -x configure; then NOCONFIGURE=1 ./autogen.sh; fi;
  %configure --disable-static)
 
@@ -92,6 +95,7 @@ rm -rf %{buildroot}
 %changelog
 * Thu Jun 23 2011 Colin Walters <walters@verbum.org> - 0.7.14-6
 - Rerun autotools
+- Include autogen.sh since it's missing from gjs tarball
 
 * Wed Jun 22 2011 Colin Walters <walters@verbum.org> - 0.7.14-5
 - Backport patch to compile/run against js 1.8.5
