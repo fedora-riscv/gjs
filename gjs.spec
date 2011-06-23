@@ -2,7 +2,7 @@
 
 Name:           gjs
 Version:        0.7.14
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 Group:          System Environment/Libraries
@@ -46,6 +46,8 @@ Files for development with %{name}.
 %patch1 -p1
 
 %build
+# We're patching configure, rerun autotools
+rm -f configure
 (if ! test -x configure; then NOCONFIGURE=1 ./autogen.sh; fi;
  %configure --disable-static)
 
@@ -88,6 +90,9 @@ rm -rf %{buildroot}
 %{_libdir}/*.so
 
 %changelog
+* Thu Jun 23 2011 Colin Walters <walters@verbum.org> - 0.7.14-6
+- Rerun autotools
+
 * Wed Jun 22 2011 Colin Walters <walters@verbum.org> - 0.7.14-5
 - Backport patch to compile/run against js 1.8.5
 - Drop dependency on gecko, add one on standalone js
