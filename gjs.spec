@@ -1,5 +1,5 @@
 Name:           gjs
-Version:        1.29.17
+Version:        1.29.18
 Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
@@ -80,6 +80,9 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_libdir}/*.so
 
 %changelog
+* Wed Sep 21 2011 Matthias Clasen <mclasen@redhat.com> 1.29.18-1
+- Update to 1.29.18
+
 * Tue Aug 30 2011 Matthias Clasen <mclasen@redhat.com> 1.29.17-1
 - Update to 1.29.17
 
