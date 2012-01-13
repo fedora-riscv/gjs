@@ -1,6 +1,6 @@
 Name:           gjs
-Version:        1.30.0
-Release:        2%{?dist}
+Version:        1.30.1
+Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 Group:          System Environment/Libraries
@@ -82,6 +82,9 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_libdir}/*.so
 
 %changelog
+* Fri Jan 13 2012 Owen Taylor <otaylor@redhat.com> - 1.30.1-1
+- Update to 1.31.1; closes #725165
+
 * Fri Dec 02 2011 Karsten Hopp <karsten@redhat.com> 1.30.0-2
 - add fix for failure on PPC, bugzilla 749604
 
