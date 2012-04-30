@@ -1,6 +1,6 @@
 Name:           gjs
 Version:        1.32.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 Group:          System Environment/Libraries
@@ -12,6 +12,9 @@ License:        MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:            http://live.gnome.org/Gjs/
 #VCS:           git://git.gnome.org/gjs
 Source0:        http://download.gnome.org/sources/%{name}/1.31/%{name}-%{version}.tar.xz
+
+# upstream commit backport for https://bugzilla.redhat.com/show_bug.cgi?id=817261
+Patch0: 0001-Fold-libgjs-gdbus.so-into-libgjs.so.patch
 
 BuildRequires: js-devel
 BuildRequires: cairo-devel
@@ -39,6 +42,7 @@ Files for development with %{name}.
 
 %prep
 %setup -q
+%patch0 -p1
 
 rm -f configure
 
@@ -80,6 +84,9 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_libdir}/*.so
 
 %changelog
+* Mon Apr 30 2012 Colin Walters <walters@verbum.org> - 1.32.0-2
+- Backport upstream patch for bug 817261
+
 * Wed Mar 28 2012 Richard Hughes <hughsient@gmail.com> - 1.32.0-1
 - Update to 1.32.0
 
