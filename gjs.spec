@@ -1,5 +1,5 @@
 Name:          gjs
-Version:       1.38.1
+Version:       1.40.0
 Release:       1%{?dist}
 Summary:       Javascript Bindings for GNOME
 
@@ -11,7 +11,7 @@ Group:         System Environment/Libraries
 License:       MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:           http://live.gnome.org/Gjs/
 #VCS:          git://git.gnome.org/gjs
-Source0:       http://download.gnome.org/sources/%{name}/1.38/%{name}-%{version}.tar.xz
+Source0:       http://download.gnome.org/sources/%{name}/1.40/%{name}-%{version}.tar.xz
 
 BuildRequires: mozjs17-devel
 BuildRequires: cairo-gobject-devel
@@ -77,6 +77,9 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_libdir}/*.so
 
 %changelog
+* Mon Apr 14 2014 Richard Hughes <rhughes@redhat.com> - 1.40.0-1
+- Update to 1.40.0
+
 * Wed Sep 25 2013 Kalev Lember <kalevlember@gmail.com> - 1.38.1-1
 - Update to 1.38.1
 
