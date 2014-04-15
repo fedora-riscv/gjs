@@ -1,3 +1,5 @@
+%global gobject_introspection_version 1.39.3
+
 Name:          gjs
 Version:       1.40.0
 Release:       1%{?dist}
@@ -13,15 +15,18 @@ URL:           http://live.gnome.org/Gjs/
 #VCS:          git://git.gnome.org/gjs
 Source0:       http://download.gnome.org/sources/%{name}/1.40/%{name}-%{version}.tar.xz
 
-BuildRequires: mozjs17-devel
+BuildRequires: mozjs24-devel
 BuildRequires: cairo-gobject-devel
-BuildRequires: gobject-introspection-devel >= 1.31.22
+BuildRequires: gobject-introspection-devel >= %{gobject_introspection_version}
 BuildRequires: readline-devel
 BuildRequires: dbus-glib-devel
+BuildRequires: gtk3-devel
 BuildRequires: intltool
 BuildRequires: pkgconfig
 # Bootstrap requirements
 BuildRequires: gtk-doc gnome-common
+
+Requires: gobject-introspection%{?_isa} >= %{gobject_introspection_version}
 
 %description
 Gjs allows using GNOME libraries from Javascript. It's based on the
@@ -31,7 +36,7 @@ framework.
 %package devel
 Summary: Development package for %{name}
 Group: Development/Libraries
-Requires: %{name} = %{version}-%{release}
+Requires: %{name}%{?_isa} = %{version}-%{release}
 Requires: pkgconfig
 
 %description devel
@@ -67,7 +72,6 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_bindir}/gjs-console
 %{_libdir}/*.so.*
 %{_libdir}/gjs
-%{_datadir}/gjs-1.0
 
 %files devel
 %doc examples/*
