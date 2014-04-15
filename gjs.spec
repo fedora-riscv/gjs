@@ -1,7 +1,7 @@
 %global gobject_introspection_version 1.39.3
 
 Name:          gjs
-Version:       1.40.0
+Version:       1.40.1
 Release:       1%{?dist}
 Summary:       Javascript Bindings for GNOME
 
@@ -81,6 +81,9 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_libdir}/*.so
 
 %changelog
+* Tue Apr 15 2014 Richard Hughes <rhughes@redhat.com> - 1.40.1-1
+- Update to 1.40.1
+
 * Mon Apr 14 2014 Richard Hughes <rhughes@redhat.com> - 1.40.0-1
 - Update to 1.40.0
 
