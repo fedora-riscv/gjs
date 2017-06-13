@@ -28,7 +28,7 @@ BuildRequires: intltool
 BuildRequires: mozjs38-devel >= %{mozjs38_version}
 BuildRequires: pkgconfig
 # Bootstrap requirements
-BuildRequires: gtk-doc gnome-common
+BuildRequires: gtk-doc gnome-common git
 
 Requires: glib2%{?_isa} >= %{glib2_version}
 Requires: gobject-introspection%{?_isa} >= %{gobject_introspection_version}
