@@ -5,7 +5,7 @@
 
 Name:          gjs
 Version:       1.48.3
-Release:       2%{?dist}
+Release:       3%{?dist}
 Summary:       Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -35,6 +35,10 @@ Requires: gobject-introspection%{?_isa} >= %{gobject_introspection_version}
 Requires: gtk3%{?_isa} >= %{gtk3_version}
 Requires: mozjs38%{?_isa} >= %{mozjs38_version}
 
+# https://bugzilla.gnome.org/show_bug.cgi?id=781799
+Patch0: 0001-object-Prevent-use-after-free-in-signal-connections.patch
+Patch1: 0002-util-root-Allow-GjsMaybeOwned-DestroyNotify-to-free.patch
+
 %description
 Gjs allows using GNOME libraries from Javascript. It's based on the
 Spidermonkey Javascript engine from Mozilla and the GObject introspection
@@ -56,7 +60,7 @@ The gjs-tests package contains tests that can be used to verify
 the functionality of the installed gjs package.
 
 %prep
-%setup -q
+%autosetup -S git
 
 %build
 (if ! test -x configure; then NOCONFIGURE=1 ./autogen.sh; fi;
@@ -100,6 +104,10 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_datadir}/installed-tests
 
 %changelog
+* Tue Jun 13 2017 Bastien Nocera <bnocera@redhat.com> - 1.48.3-3
++ gjs-1.48.3-3
+- Add fix for possible use-after-free crasher (bgo #781799)
+
 * Mon May 15 2017 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.48.3-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_26_27_Mass_Rebuild
 
