@@ -4,7 +4,7 @@
 %global mozjs38_version 38.8.0-4
 
 Name:          gjs
-Version:       1.48.4
+Version:       1.48.5
 Release:       1%{?dist}
 Summary:       Javascript Bindings for GNOME
 
@@ -100,6 +100,9 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_datadir}/installed-tests
 
 %changelog
+* Wed Jun 21 2017 Kalev Lember <klember@redhat.com> - 1.48.5-1
+- Update to 1.48.5
+
 * Fri Jun 16 2017 Kalev Lember <klember@redhat.com> - 1.48.4-1
 - Update to 1.48.4
 
