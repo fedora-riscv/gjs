@@ -5,7 +5,7 @@
 
 Name:          gjs
 Version:       1.48.6
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -16,6 +16,7 @@ License:       MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:           https://wiki.gnome.org/Projects/Gjs
 #VCS:          git://git.gnome.org/gjs
 Source0:       https://download.gnome.org/sources/%{name}/1.48/%{name}-%{version}.tar.xz
+Patch0:        0001-closure-Reset-object-before-idle-invalidation.patch
 
 BuildRequires: cairo-gobject-devel
 BuildRequires: chrpath
@@ -100,6 +101,9 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_datadir}/installed-tests
 
 %changelog
+* Wed Aug 16 2017 Florian Müllner <fmuellner@redhat.com> - 1.48.6-2
+- Backport fix for crash during garbage collection
+
 * Fri Jul 28 2017 Kalev Lember <klember@redhat.com> - 1.48.6-1
 - Update to 1.48.6
 
