@@ -4,7 +4,7 @@
 
 Name:          gjs
 Version:       1.50.4
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -14,6 +14,9 @@ Summary:       Javascript Bindings for GNOME
 License:       MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:           https://wiki.gnome.org/Projects/Gjs
 Source0:       https://download.gnome.org/sources/%{name}/1.50/%{name}-%{version}.tar.xz
+
+# Downstream patches
+Patch0:        disable-destoyed-object-criticals.patch
 
 BuildRequires: cairo-gobject-devel
 BuildRequires: chrpath
@@ -93,6 +96,9 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_datadir}/installed-tests
 
 %changelog
+* Fri Feb 16 2018 Kalev Lember <klember@redhat.com> - 1.50.4-2
+- Avoid emitting critical warnings for finalized objects (#1546059)
+
 * Sun Jan 28 2018 Kalev Lember <klember@redhat.com> - 1.50.4-1
 - Update to 1.50.4
 
