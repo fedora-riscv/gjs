@@ -4,7 +4,7 @@
 %global mozjs60_version 60.2.2
 
 Name:          gjs
-Version:       1.54.2
+Version:       1.54.3
 Release:       1%{?dist}
 Summary:       Javascript Bindings for GNOME
 
@@ -98,6 +98,9 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_datadir}/installed-tests
 
 %changelog
+* Mon Nov 12 2018 Kalev Lember <klember@redhat.com> - 1.54.3-1
+- Update to 1.54.3
+
 * Mon Oct 22 2018 Kalev Lember <klember@redhat.com> - 1.54.2-1
 - Update to 1.54.2
 
