@@ -3,7 +3,7 @@
 %global gtk3_version 3.20
 
 Name:          gjs
-Version:       1.52.4
+Version:       1.52.5
 Release:       1%{?dist}
 Summary:       Javascript Bindings for GNOME
 
@@ -95,6 +95,9 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_datadir}/installed-tests
 
 %changelog
+* Sun Dec 02 2018 Kalev Lember <klember@redhat.com> - 1.52.5-1
+- Update to 1.52.5
+
 * Tue Oct 16 2018 Kalev Lember <klember@redhat.com> - 1.52.4-1
 - Update to 1.52.4
 
