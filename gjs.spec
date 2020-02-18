@@ -5,7 +5,7 @@
 
 Name:          gjs
 Version:       1.58.5
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -101,6 +101,9 @@ find %{buildroot} -name '*.la' -exec rm -f {} ';'
 %{_datadir}/installed-tests
 
 %changelog
+* Tue Feb 18 2020 Kalev Lember <klember@redhat.com> - 1.58.5-2
+- Rebuild for mozjs60 ABI changes on s390x
+
 * Tue Feb 18 2020 Kalev Lember <klember@redhat.com> - 1.58.5-1
 - Update to 1.58.5
 
