@@ -5,7 +5,7 @@
 
 Name:          gjs
 Version:       1.66.1
-Release:       2%{?dist}
+Release:       3%{?dist}
 Summary:       Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -15,6 +15,7 @@ Summary:       Javascript Bindings for GNOME
 License:       MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:           https://wiki.gnome.org/Projects/Gjs
 Source0:       https://download.gnome.org/sources/%{name}/1.66/%{name}-%{version}.tar.xz
+Patch0:        %{name}-gcc11.patch
 
 BuildRequires: cairo-gobject-devel
 BuildRequires: dbus-daemon
@@ -94,6 +95,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Sat Oct 31 2020 Jeff Law <law@redhat.com> - 1.66.1-3
+- Fix bogus volatiles caught by gcc-11
+
 * Mon Oct 19 2020 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.66.1-2
 - Rebuild against mozjs78-78.4.0-1
 
