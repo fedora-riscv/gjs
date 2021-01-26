@@ -1,11 +1,11 @@
 %global glib2_version 2.58.0
 %global gobject_introspection_version 1.61.2
 %global gtk3_version 3.20
-%global mozjs78_version 78.6.0-1
+%global mozjs78_version 78.7.0-1
 
 Name:          gjs
-Version:       1.66.2
-Release:       2%{?dist}
+Version:       1.67.1
+Release:       1%{?dist}
 Summary:       Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -14,7 +14,7 @@ Summary:       Javascript Bindings for GNOME
 # Stack printer (gjs/stack.c)
 License:       MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:           https://wiki.gnome.org/Projects/Gjs
-Source0:       https://download.gnome.org/sources/%{name}/1.66/%{name}-%{version}.tar.xz
+Source0:       https://download.gnome.org/sources/%{name}/1.67/%{name}-%{version}.tar.xz
 Patch0:        %{name}-gcc11.patch
 
 BuildRequires: cairo-gobject-devel
@@ -95,6 +95,10 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Tue Jan 26 2021 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.67.1-1
+- Update to 1.67.1
+- Rebuild against mozjs78-78.7.0-1
+
 * Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.66.2-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
 
