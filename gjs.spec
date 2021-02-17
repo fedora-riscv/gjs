@@ -72,7 +72,7 @@ the functionality of the installed gjs package.
 %meson_install
 
 %check
-xvfb-run -s "-screen 0 1600x1200x24" eval "%meson_test"
+%{shrink:xvfb-run -s "-screen 0 1600x1200x24" %meson_test}
 
 %files
 %license COPYING
