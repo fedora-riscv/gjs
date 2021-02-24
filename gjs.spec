@@ -29,7 +29,7 @@ BuildRequires: gtk3-devel >= %{gtk3_version}
 BuildRequires: mozjs78-devel >= %{mozjs78_version}
 BuildRequires: pkgconfig
 BuildRequires: readline-devel
-BuildRequires: sysprof-devel
+BuildRequires: sysprof-capture-devel
 
 # xvfb for test suite
 BuildRequires: xorg-x11-server-Xvfb
