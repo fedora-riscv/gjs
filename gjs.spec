@@ -4,8 +4,8 @@
 %global mozjs78_version 78.8.0-1
 
 Name:          gjs
-Version:       1.67.2
-Release:       2%{?dist}
+Version:       1.67.3
+Release:       1%{?dist}
 Summary:       Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -15,7 +15,6 @@ Summary:       Javascript Bindings for GNOME
 License:       MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:           https://wiki.gnome.org/Projects/Gjs
 Source0:       https://download.gnome.org/sources/%{name}/1.67/%{name}-%{version}.tar.xz
-Patch0:        %{name}-gcc11.patch
 
 BuildRequires: cairo-gobject-devel
 BuildRequires: dbus-daemon
@@ -101,6 +100,9 @@ xvfb-run -s "-screen 0 1600x1200x24" eval "%meson_test"
 %{_datadir}/installed-tests/
 
 %changelog
+* Mon Mar 15 2021 Kalev Lember <klember@redhat.com> - 1.67.3-1
+- Update to 1.67.3
+
 * Tue Feb 23 2021 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.67.2-2
 - Rebuild against mozjs78-78.8.0-1
 
