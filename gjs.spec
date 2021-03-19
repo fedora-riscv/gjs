@@ -5,7 +5,7 @@
 
 Name:          gjs
 Version:       1.67.3
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -15,6 +15,12 @@ Summary:       Javascript Bindings for GNOME
 License:       MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:           https://wiki.gnome.org/Projects/Gjs
 Source0:       https://download.gnome.org/sources/%{name}/1.67/%{name}-%{version}.tar.xz
+
+# Revert MR #585 to work around frequent crash on unlock:
+# https://bugzilla.redhat.com/show_bug.cgi?id=1940171
+# https://gitlab.gnome.org/GNOME/gjs/-/issues/387
+Patch0001:  0001-Revert-tests-Gtk3-Functions-that-leads-running-dispo.patch
+Patch0002:  0002-Revert-object-Do-not-call-any-function-on-disposed-G.patch
 
 BuildRequires: cairo-gobject-devel
 BuildRequires: dbus-daemon
@@ -97,6 +103,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Thu Mar 18 2021 Adam Williamson <awilliam@redhat.com> - 1.67.3-2
+- Patches to revert MR #585 to work around frequent crash on unlock
+
 * Mon Mar 15 2021 Kalev Lember <klember@redhat.com> - 1.67.3-1
 - Update to 1.67.3
 
