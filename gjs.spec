@@ -1,11 +1,10 @@
-%global glib2_version 2.58.0
-%global gobject_introspection_version 1.61.2
-%global gtk3_version 3.20
+%global glib2_version 2.66.0
+%global gobject_introspection_version 1.66.0
 %global mozjs78_version 78.8.0-1
 
 Name:          gjs
-Version:       1.67.3
-Release:       3%{?dist}
+Version:       1.68.0
+Release:       1%{?dist}
 Summary:       Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -14,13 +13,7 @@ Summary:       Javascript Bindings for GNOME
 # Stack printer (gjs/stack.c)
 License:       MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:           https://wiki.gnome.org/Projects/Gjs
-Source0:       https://download.gnome.org/sources/%{name}/1.67/%{name}-%{version}.tar.xz
-
-# Fix a frequent crash on unlock:
-# https://gitlab.gnome.org/GNOME/gjs/-/merge_requests/588
-# https://bugzilla.redhat.com/show_bug.cgi?id=1940171
-# https://gitlab.gnome.org/GNOME/gjs/-/issues/387
-Patch0:        588.patch
+Source0:       https://download.gnome.org/sources/%{name}/1.68/%{name}-%{version}.tar.xz
 
 BuildRequires: cairo-gobject-devel
 BuildRequires: dbus-daemon
@@ -30,7 +23,8 @@ BuildRequires: meson
 BuildRequires: gettext
 BuildRequires: glib2-devel >= %{glib2_version}
 BuildRequires: gobject-introspection-devel >= %{gobject_introspection_version}
-BuildRequires: gtk3-devel >= %{gtk3_version}
+BuildRequires: gtk3-devel
+BuildRequires: gtk4-devel
 BuildRequires: mozjs78-devel >= %{mozjs78_version}
 BuildRequires: pkgconfig
 BuildRequires: readline-devel
@@ -41,7 +35,6 @@ BuildRequires: xorg-x11-server-Xvfb
 
 Requires: glib2%{?_isa} >= %{glib2_version}
 Requires: gobject-introspection%{?_isa} >= %{gobject_introspection_version}
-Requires: gtk3%{?_isa} >= %{gtk3_version}
 Requires: mozjs78%{?_isa} >= %{mozjs78_version}
 
 # Filter provides for private libraries
@@ -103,6 +96,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Mon Mar 22 2021 Kalev Lember <klember@redhat.com> - 1.68.0-1
+- Update to 1.68.0
+
 * Fri Mar 19 2021 Adam Williamson <awilliam@redhat.com> - 1.67.3-3
 - Replace MR #585 reversion with MR #588, hopefully correct fix
 
