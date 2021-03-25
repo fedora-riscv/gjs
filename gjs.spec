@@ -1,11 +1,11 @@
 %global glib2_version 2.58.0
 %global gobject_introspection_version 1.61.2
 %global gtk3_version 3.20
-%global mozjs78_version 78.8.0-1
+%global mozjs78_version 78.9.0-1
 
 Name:          gjs
 Version:       1.66.2
-Release:       3%{?dist}
+Release:       4%{?dist}
 Summary:       Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -95,6 +95,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Thu Mar 25 2021 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.66.2-4
+- Rebuild against mozjs78-78.9.0-1
+
 * Wed Feb 24 2021 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.66.2-3
 - Rebuild against mozjs78-78.8.0-1
 
