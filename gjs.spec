@@ -4,7 +4,7 @@
 
 Name:          gjs
 Version:       1.68.0
-Release:       2%{?dist}
+Release:       3%{?dist}
 Summary:       Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -96,6 +96,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Fri Mar 26 2021 Kalev Lember <klember@redhat.com> - 1.68.0-3
+- Rebuild to fix sysprof-capture symbols leaking into libraries consuming it
+
 * Thu Mar 25 2021 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.68.0-2
 - Rebuild against mozjs78-78.9.0-1
 
