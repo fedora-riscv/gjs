@@ -4,7 +4,7 @@
 
 Name:          gjs
 Version:       1.68.0
-Release:       3%{?dist}
+Release:       4%{?dist}
 Summary:       Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -14,6 +14,12 @@ Summary:       Javascript Bindings for GNOME
 License:       MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:           https://wiki.gnome.org/Projects/Gjs
 Source0:       https://download.gnome.org/sources/%{name}/1.68/%{name}-%{version}.tar.xz
+# Several bugfix backports from upstream main
+Patch0001:     0001-GObject-Don-t-autogenerate-accessors-for-CONSTRUCT_O.patch
+Patch0002:     0002-GObject-Define-camel-and-kebab-variants-of-CONSTRUCT.patch
+Patch0003:     0003-overrides-Gio-Fix-_LocalFilePrototype.patch
+Patch0004:     0004-object-Return-undefined-and-not-the-actual-function-.patch
+
 
 BuildRequires: cairo-gobject-devel
 BuildRequires: dbus-daemon
@@ -96,6 +102,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Mon Mar 29 2021 Adam Williamson <awilliam@redhat.com> - 1.68.0-4
+- Backport several bugfixes from upstream main branch
+
 * Fri Mar 26 2021 Kalev Lember <klember@redhat.com> - 1.68.0-3
 - Rebuild to fix sysprof-capture symbols leaking into libraries consuming it
 
