@@ -3,8 +3,8 @@
 %global mozjs78_version 78.10.0-1
 
 Name:          gjs
-Version:       1.68.0
-Release:       5%{?dist}
+Version:       1.68.1
+Release:       1%{?dist}
 Summary:       Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -14,12 +14,6 @@ Summary:       Javascript Bindings for GNOME
 License:       MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:           https://wiki.gnome.org/Projects/Gjs
 Source0:       https://download.gnome.org/sources/%{name}/1.68/%{name}-%{version}.tar.xz
-# Several bugfix backports from upstream main
-Patch0001:     0001-GObject-Don-t-autogenerate-accessors-for-CONSTRUCT_O.patch
-Patch0002:     0002-GObject-Define-camel-and-kebab-variants-of-CONSTRUCT.patch
-Patch0003:     0003-overrides-Gio-Fix-_LocalFilePrototype.patch
-Patch0004:     0004-object-Return-undefined-and-not-the-actual-function-.patch
-
 
 BuildRequires: cairo-gobject-devel
 BuildRequires: dbus-daemon
@@ -102,6 +96,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Thu May 06 2021 Kalev Lember <klember@redhat.com> - 1.68.1-1
+- Update to 1.68.1
+
 * Tue Apr 20 2021 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.68.0-5
 - Rebuild against mozjs78-78.10.0-1
 
