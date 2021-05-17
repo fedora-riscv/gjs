@@ -37,9 +37,6 @@ Requires: glib2%{?_isa} >= %{glib2_version}
 Requires: gobject-introspection%{?_isa} >= %{gobject_introspection_version}
 Requires: mozjs78%{?_isa} >= %{mozjs78_version}
 
-# Filter provides for private libraries
-%global __provides_exclude_from ^%{_libdir}/gjs/
-
 %description
 Gjs allows using GNOME libraries from Javascript. It's based on the
 Spidermonkey Javascript engine from Mozilla and the GObject introspection
