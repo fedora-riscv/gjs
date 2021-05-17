@@ -2,36 +2,36 @@
 %global gobject_introspection_version 1.66.0
 %global mozjs78_version 78.10.0-1
 
-Name:          gjs
-Version:       1.68.1
-Release:       1%{?dist}
-Summary:       Javascript Bindings for GNOME
+Name:           gjs
+Version:        1.68.1
+Release:        1%{?dist}
+Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
 # is triple licensed under MPL1.1/LGPLv2+/GPLv2+:
 # The console module (modules/console.c)
 # Stack printer (gjs/stack.c)
-License:       MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
-URL:           https://wiki.gnome.org/Projects/Gjs
-Source0:       https://download.gnome.org/sources/%{name}/1.68/%{name}-%{version}.tar.xz
+License:        MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
+URL:            https://wiki.gnome.org/Projects/Gjs
+Source0:        https://download.gnome.org/sources/%{name}/1.68/%{name}-%{version}.tar.xz
 
-BuildRequires: cairo-gobject-devel
-BuildRequires: dbus-daemon
-BuildRequires: dbus-glib-devel
-BuildRequires: gcc-c++
-BuildRequires: meson
-BuildRequires: gettext
-BuildRequires: glib2-devel >= %{glib2_version}
-BuildRequires: gobject-introspection-devel >= %{gobject_introspection_version}
-BuildRequires: gtk3-devel
-BuildRequires: gtk4-devel
-BuildRequires: mozjs78-devel >= %{mozjs78_version}
-BuildRequires: pkgconfig
-BuildRequires: readline-devel
-BuildRequires: sysprof-capture-devel
+BuildRequires:  cairo-gobject-devel
+BuildRequires:  dbus-daemon
+BuildRequires:  dbus-glib-devel
+BuildRequires:  gcc-c++
+BuildRequires:  meson
+BuildRequires:  gettext
+BuildRequires:  glib2-devel >= %{glib2_version}
+BuildRequires:  gobject-introspection-devel >= %{gobject_introspection_version}
+BuildRequires:  gtk3-devel
+BuildRequires:  gtk4-devel
+BuildRequires:  mozjs78-devel >= %{mozjs78_version}
+BuildRequires:  pkgconfig
+BuildRequires:  readline-devel
+BuildRequires:  sysprof-capture-devel
 
 # xvfb for test suite
-BuildRequires: xorg-x11-server-Xvfb
+BuildRequires:  xorg-x11-server-Xvfb
 
 Requires: glib2%{?_isa} >= %{glib2_version}
 Requires: gobject-introspection%{?_isa} >= %{gobject_introspection_version}
