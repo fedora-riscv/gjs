@@ -4,7 +4,7 @@
 
 Name:           gjs
 Version:        1.68.1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -93,6 +93,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.68.1-4
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
+
 * Tue Jul 13 2021 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.68.1-3
 - Rebuild against mozjs78-78.12.0-1
 
