@@ -3,8 +3,8 @@
 %global mozjs78_version 78.13.0-1
 
 Name:           gjs
-Version:        1.68.1
-Release:        5%{?dist}
+Version:        1.68.3
+Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -93,6 +93,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Sun Aug 15 2021 Kalev Lember <klember@redhat.com> - 1.68.3-1
+- Update to 1.68.3
+
 * Mon Aug 09 2021 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.68.1-5
 - Rebuild against mozjs78-78.13.0-1
 
