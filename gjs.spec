@@ -3,7 +3,7 @@
 %global mozjs78_version 78.13.0-1
 
 Name:           gjs
-Version:        1.68.3
+Version:        1.69.2
 Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
@@ -13,7 +13,7 @@ Summary:        Javascript Bindings for GNOME
 # Stack printer (gjs/stack.c)
 License:        MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:            https://wiki.gnome.org/Projects/Gjs
-Source0:        https://download.gnome.org/sources/%{name}/1.68/%{name}-%{version}.tar.xz
+Source0:        https://download.gnome.org/sources/%{name}/1.69/%{name}-%{version}.tar.xz
 
 BuildRequires:  cairo-gobject-devel
 BuildRequires:  dbus-daemon
@@ -93,6 +93,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Tue Aug 17 2021 Kalev Lember <klember@redhat.com> - 1.69.2-1
+- Update to 1.69.2
+
 * Sun Aug 15 2021 Kalev Lember <klember@redhat.com> - 1.68.3-1
 - Update to 1.68.3
 
