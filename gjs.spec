@@ -3,7 +3,7 @@
 %global mozjs78_version 78.13.0-1
 
 Name:           gjs
-Version:        1.68.3
+Version:        1.68.4
 Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
@@ -93,6 +93,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Sat Sep 18 2021 Kalev Lember <klember@redhat.com> - 1.68.4-1
+- Update to 1.68.4
+
 * Sun Aug 15 2021 Kalev Lember <klember@redhat.com> - 1.68.3-1
 - Update to 1.68.3
 
