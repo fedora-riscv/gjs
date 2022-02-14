@@ -1,9 +1,9 @@
 %global glib2_version 2.66.0
 %global gobject_introspection_version 1.66.0
-%global mozjs78_version 78.15.0-1
+%global mozjs91_version 91.3.0
 
 Name:           gjs
-Version:        1.70.1
+Version:        1.71.1
 Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
@@ -13,7 +13,7 @@ Summary:        Javascript Bindings for GNOME
 # Stack printer (gjs/stack.c)
 License:        MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:            https://wiki.gnome.org/Projects/Gjs
-Source0:        https://download.gnome.org/sources/%{name}/1.70/%{name}-%{version}.tar.xz
+Source0:        https://download.gnome.org/sources/%{name}/1.71/%{name}-%{version}.tar.xz
 
 BuildRequires:  gcc-c++
 BuildRequires:  meson
@@ -23,7 +23,7 @@ BuildRequires:  pkgconfig(cairo-gobject)
 BuildRequires:  pkgconfig(gio-2.0) >= %{glib2_version}
 BuildRequires:  pkgconfig(gobject-introspection-1.0) >= %{gobject_introspection_version}
 BuildRequires:  pkgconfig(gtk4)
-BuildRequires:  pkgconfig(mozjs-78) >= %{mozjs78_version}
+BuildRequires:  pkgconfig(mozjs-91) >= %{mozjs91_version}
 BuildRequires:  pkgconfig(sysprof-capture-4)
 # For GTK+ 3 tests
 BuildRequires:  gtk3-devel
@@ -34,7 +34,7 @@ BuildRequires:  xorg-x11-server-Xvfb
 
 Requires: glib2%{?_isa} >= %{glib2_version}
 Requires: gobject-introspection%{?_isa} >= %{gobject_introspection_version}
-Requires: mozjs78%{?_isa} >= %{mozjs78_version}
+Requires: mozjs91%{?_isa} >= %{mozjs91_version}
 
 %description
 Gjs allows using GNOME libraries from Javascript. It's based on the
@@ -92,6 +92,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Mon Feb 14 2022 David King <amigadave@amigadave.com> - 1.71.1-1
+- Update to 1.71.1
+
 * Tue Feb 08 2022 David King <amigadave@amigadave.com> - 1.70.1-1
 - Update to 1.70.1
 - Use pkgconfig for BuildRequires
