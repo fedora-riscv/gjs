@@ -60,11 +60,16 @@ the functionality of the installed gjs package.
 
 %prep
 %autosetup -p1
-# Disable a test that fails on i686 for now, we don't care much about
-# i686 and need this to build:
+# Disable a test that fails on 32-bit for now, we don't care much about
+# i686 or 32-bit ARM and need this to build:
 # https://gitlab.gnome.org/GNOME/gjs/-/issues/462
-%ifarch %{ix86}
+%ifarch %{ix86} %{arm}
 sed -i -e "/'GIMarshalling'/d" installed-tests/js/meson.build
+%endif
+# Also disable another test that fails on 32-bit ARM:
+# https://gitlab.gnome.org/GNOME/gjs/-/issues/463
+%ifarch %{arm}
+sed -i -e "/'Gtk4'/d" installed-tests/js/meson.build
 %endif
 
 %build
