@@ -4,7 +4,7 @@
 
 Name:           gjs
 Version:        1.71.1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -18,6 +18,8 @@ Source0:        https://download.gnome.org/sources/%{name}/1.71/%{name}-%{versio
 Patch0:         gjs-1.71.1-cairo-textextents-test.patch
 # https://gitlab.gnome.org/GNOME/gjs/-/issues/462
 Patch1:         gjs-1.71.1-bigint-32bit-test.patch
+# https://gitlab.gnome.org/GNOME/gjs/-/merge_requests/729
+Patch2:         gjs-1.71.1-promise-rejection.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  meson
@@ -101,6 +103,9 @@ sed -i -e "/'Gtk4'/d" installed-tests/js/meson.build
 %{_datadir}/installed-tests/
 
 %changelog
+* Wed Feb 23 2022 David King <amigadave@amigadave.com> - 1.71.1-4
+- Add patch to fix AppIndicator extension crash
+
 * Mon Feb 21 2022 David King <amigadave@amigadave.com> - 1.71.1-3
 - Fix 32-bit GI marshalling test
 
