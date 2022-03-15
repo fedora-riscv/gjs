@@ -3,8 +3,8 @@
 %global mozjs91_version 91.7.0
 
 Name:           gjs
-Version:        1.71.1
-Release:        5%{?dist}
+Version:        1.71.90
+Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -14,12 +14,6 @@ Summary:        Javascript Bindings for GNOME
 License:        MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:            https://wiki.gnome.org/Projects/Gjs
 Source0:        https://download.gnome.org/sources/%{name}/1.71/%{name}-%{version}.tar.xz
-# https://gitlab.gnome.org/GNOME/gjs/-/issues/461
-Patch0:         gjs-1.71.1-cairo-textextents-test.patch
-# https://gitlab.gnome.org/GNOME/gjs/-/issues/462
-Patch1:         gjs-1.71.1-bigint-32bit-test.patch
-# https://gitlab.gnome.org/GNOME/gjs/-/merge_requests/729
-Patch2:         gjs-1.71.1-promise-rejection.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  meson
@@ -103,6 +97,9 @@ sed -i -e "/'Gtk4'/d" installed-tests/js/meson.build
 %{_datadir}/installed-tests/
 
 %changelog
+* Tue Mar 15 2022 David King <amigadave@amigadave.com> - 1.71.90-1
+- Update to 1.71.90
+
 * Tue Mar 08 2022 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.71.1-5
 - Rebuild against mozjs91-91.7.0-1
 
