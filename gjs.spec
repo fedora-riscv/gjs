@@ -3,7 +3,7 @@
 %global mozjs91_version 91.7.0
 
 Name:           gjs
-Version:        1.71.90
+Version:        1.72.0
 Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
@@ -97,6 +97,9 @@ sed -i -e "/'Gtk4'/d" installed-tests/js/meson.build
 %{_datadir}/installed-tests/
 
 %changelog
+* Sun Mar 20 2022 David King <amigadave@amigadave.com> - 1.72.0-1
+- Update to 1.72.0
+
 * Tue Mar 15 2022 David King <amigadave@amigadave.com> - 1.71.90-1
 - Update to 1.71.90
 
