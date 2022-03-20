@@ -3,7 +3,7 @@
 %global mozjs78_version 78.15.0-1
 
 Name:           gjs
-Version:        1.70.1
+Version:        1.70.2
 Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
@@ -92,6 +92,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Sun Mar 20 2022 David King <amigadave@amigadave.com> - 1.70.2-1
+- Update to 1.70.2
+
 * Tue Feb 08 2022 David King <amigadave@amigadave.com> - 1.70.1-1
 - Update to 1.70.1
 - Use pkgconfig for BuildRequires
