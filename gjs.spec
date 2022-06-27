@@ -1,10 +1,10 @@
 %global glib2_version 2.66.0
 %global gobject_introspection_version 1.66.0
-%global mozjs91_version 91.10.0
+%global mozjs91_version 91.11.0
 
 Name:           gjs
 Version:        1.72.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -97,6 +97,9 @@ sed -i -e "/'Gtk4'/d" installed-tests/js/meson.build
 %{_datadir}/installed-tests/
 
 %changelog
+* Mon Jun 27 2022 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.72.0-5
+- Rebuild against mozjs91-91.11.0-1
+
 * Tue Jun 14 2022 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.72.0-4
 - Rebuild against mozjs91-91.10.0-1
 
