@@ -3,7 +3,7 @@
 %global mozjs91_version 91.11.0
 
 Name:           gjs
-Version:        1.72.1
+Version:        1.73.1
 Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
@@ -13,7 +13,7 @@ Summary:        Javascript Bindings for GNOME
 # Stack printer (gjs/stack.c)
 License:        MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:            https://wiki.gnome.org/Projects/Gjs
-Source0:        https://download.gnome.org/sources/%{name}/1.72/%{name}-%{version}.tar.xz
+Source0:        https://download.gnome.org/sources/%{name}/1.73/%{name}-%{version}.tar.xz
 
 BuildRequires:  gcc-c++
 BuildRequires:  meson
@@ -97,6 +97,9 @@ sed -i -e "/'Gtk4'/d" installed-tests/js/meson.build
 %{_datadir}/installed-tests/
 
 %changelog
+* Fri Jul 15 2022 Kalev Lember <klember@redhat.com> - 1.73.1-1
+- Update to 1.73.1
+
 * Wed Jul 06 2022 David King <amigadave@amigadave.com> - 1.72.1-1
 - Update to 1.72.1
 
