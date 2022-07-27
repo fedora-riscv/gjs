@@ -1,10 +1,10 @@
 %global glib2_version 2.66.0
 %global gobject_introspection_version 1.66.0
-%global mozjs91_version 91.11.0
+%global mozjs91_version 91.12.0
 
 Name:           gjs
 Version:        1.73.1
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -97,6 +97,9 @@ sed -i -e "/'Gtk4'/d" installed-tests/js/meson.build
 %{_datadir}/installed-tests/
 
 %changelog
+* Wed Jul 27 2022 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.73.1-3
+- Rebuild against mozjs91-91.12.0-1
+
 * Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.73.1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
 
