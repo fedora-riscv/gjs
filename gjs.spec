@@ -1,10 +1,10 @@
 %global glib2_version 2.66.0
 %global gobject_introspection_version 1.66.0
-%global mozjs91_version 91.12.0
+%global mozjs102_version 102.1.0
 
 Name:           gjs
-Version:        1.73.1
-Release:        3%{?dist}
+Version:        1.73.2
+Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -23,7 +23,7 @@ BuildRequires:  pkgconfig(cairo-gobject)
 BuildRequires:  pkgconfig(gio-2.0) >= %{glib2_version}
 BuildRequires:  pkgconfig(gobject-introspection-1.0) >= %{gobject_introspection_version}
 BuildRequires:  pkgconfig(gtk4)
-BuildRequires:  pkgconfig(mozjs-91) >= %{mozjs91_version}
+BuildRequires:  pkgconfig(mozjs-102) >= %{mozjs102_version}
 BuildRequires:  pkgconfig(sysprof-capture-4)
 # For GTK+ 3 tests
 BuildRequires:  gtk3-devel
@@ -34,7 +34,7 @@ BuildRequires:  xorg-x11-server-Xvfb
 
 Requires: glib2%{?_isa} >= %{glib2_version}
 Requires: gobject-introspection%{?_isa} >= %{gobject_introspection_version}
-Requires: mozjs91%{?_isa} >= %{mozjs91_version}
+Requires: mozjs102%{?_isa} >= %{mozjs102_version}
 
 %description
 Gjs allows using GNOME libraries from Javascript. It's based on the
@@ -97,6 +97,10 @@ sed -i -e "/'Gtk4'/d" installed-tests/js/meson.build
 %{_datadir}/installed-tests/
 
 %changelog
+* Wed Aug 10 2022 Kalev Lember <klember@redhat.com> - 1.73.2-1
+- Update to 1.73.2
+- Switch to mozjs102
+
 * Wed Jul 27 2022 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.73.1-3
 - Rebuild against mozjs91-91.12.0-1
 
