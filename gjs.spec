@@ -3,8 +3,8 @@
 %global mozjs102_version 102.2.0
 
 Name:           gjs
-Version:        1.73.2
-Release:        3%{?dist}
+Version:        1.74.0
+Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -13,7 +13,7 @@ Summary:        Javascript Bindings for GNOME
 # Stack printer (gjs/stack.c)
 License:        MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:            https://wiki.gnome.org/Projects/Gjs
-Source0:        https://download.gnome.org/sources/%{name}/1.73/%{name}-%{version}.tar.xz
+Source0:        https://download.gnome.org/sources/%{name}/1.74/%{name}-%{version}.tar.xz
 
 BuildRequires:  gcc-c++
 BuildRequires:  meson
@@ -92,6 +92,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Wed Sep 21 2022 Kalev Lember <klember@redhat.com> - 1.74.0-1
+- Update to 1.74.0
+
 * Tue Aug 23 2022 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.73.2-3
 - Rebuild against mozjs102-102.2.0-1
 
