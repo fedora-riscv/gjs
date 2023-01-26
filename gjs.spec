@@ -4,7 +4,7 @@
 
 Name:           gjs
 Version:        1.74.1
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -14,6 +14,10 @@ Summary:        Javascript Bindings for GNOME
 License:        MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:            https://wiki.gnome.org/Projects/Gjs
 Source0:        https://download.gnome.org/sources/%{name}/1.74/%{name}-%{version}.tar.xz
+
+# Backported from upstream
+# https://gitlab.gnome.org/GNOME/gjs/-/merge_requests/813
+Patch:          813.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  meson
@@ -94,6 +98,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Thu Jan 26 2023 Kalev Lember <klember@redhat.com> - 1.74.1-6
+- Backport MR 813 to fix session crash when running 'dconf update' (#2164830)
+
 * Mon Jan 16 2023 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.74.1-5
 - Pull in mesa-dri-drivers and dbus-x11 to fix the testsuite
 
