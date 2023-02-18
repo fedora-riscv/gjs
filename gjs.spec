@@ -1,10 +1,10 @@
 %global glib2_version 2.66.0
 %global gobject_introspection_version 1.66.0
-%global mozjs102_version 102.7.0
+%global mozjs102_version 102.8.0
 
 Name:           gjs
 Version:        1.74.1
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -98,6 +98,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Sat Feb 18 2023 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.74.1-7
+- Rebuild against mozjs102-102.8.0-1
+
 * Thu Jan 26 2023 Kalev Lember <klember@redhat.com> - 1.74.1-6
 - Backport MR 813 to fix session crash when running 'dconf update' (#2164830)
 
