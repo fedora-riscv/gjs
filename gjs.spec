@@ -14,6 +14,8 @@ Summary:        Javascript Bindings for GNOME
 License:        MIT and (MPLv1.1 or GPLv2+ or LGPLv2+)
 URL:            https://wiki.gnome.org/Projects/Gjs
 Source0:        https://download.gnome.org/sources/%{name}/1.75/%{name}-%{version}.tar.xz
+# https://gitlab.gnome.org/GNOME/gjs/-/merge_requests/825
+Patch0:         gjs-1.75.2-signed-char.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  meson
