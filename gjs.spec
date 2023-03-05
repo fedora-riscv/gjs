@@ -4,7 +4,7 @@
 
 Name:           gjs
 Version:        1.75.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -16,6 +16,8 @@ URL:            https://wiki.gnome.org/Projects/Gjs
 Source0:        https://download.gnome.org/sources/%{name}/1.75/%{name}-%{version}.tar.xz
 # https://gitlab.gnome.org/GNOME/gjs/-/merge_requests/825
 Patch0:         gjs-1.75.2-signed-char.patch
+# https://gitlab.gnome.org/GNOME/gjs/-/merge_requests/823
+Patch1:         823.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  meson
@@ -96,6 +98,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Sun Mar 05 2023 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.75.2-2
+- Backport #823 to fix Dash to Dock extension
+
 * Thu Feb 23 2023 David King <amigadave@amigadave.com> - 1.75.2-1
 - Update to 1.75.2
 
