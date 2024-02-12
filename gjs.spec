@@ -3,8 +3,8 @@
 %global mozjs102_version 102.15.0
 
 Name:           gjs
-Version:        1.76.2
-Release:        2%{?dist}
+Version:        1.76.3
+Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -94,6 +94,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Mon Feb 12 2024 Nieves Montero <nmontero@redhat.com> - 1.76.3-1
+- Update to 1.76.3
+
 * Mon Sep 11 2023 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.76.2-2
 - Rebuild against mozjs102-102.15.0-1
 
