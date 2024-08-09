@@ -1,10 +1,10 @@
 %global glib2_version 2.66.0
 %global gobject_introspection_version 1.66.0
-%global mozjs115_version 115.12.0
+%global mozjs128_version 128.1
 
 Name:           gjs
-Version:        1.81.1
-Release:        2%{?dist}
+Version:        1.81.2
+Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -25,7 +25,7 @@ BuildRequires:  pkgconfig(cairo-gobject)
 BuildRequires:  pkgconfig(gio-2.0) >= %{glib2_version}
 BuildRequires:  pkgconfig(gobject-introspection-1.0) >= %{gobject_introspection_version}
 BuildRequires:  pkgconfig(gtk4)
-BuildRequires:  pkgconfig(mozjs-115) >= %{mozjs115_version}
+BuildRequires:  pkgconfig(mozjs-128) >= %{mozjs128_version}
 BuildRequires:  pkgconfig(sysprof-capture-4)
 # For GTK+ 3 tests
 BuildRequires:  gtk3
@@ -38,7 +38,7 @@ BuildRequires:  xorg-x11-server-Xvfb
 
 Requires: glib2%{?_isa} >= %{glib2_version}
 Requires: gobject-introspection%{?_isa} >= %{gobject_introspection_version}
-Requires: mozjs115%{?_isa} >= %{mozjs115_version}
+Requires: mozjs128%{?_isa} >= %{mozjs128_version}
 
 %description
 Gjs allows using GNOME libraries from Javascript. It's based on the
@@ -98,6 +98,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Thu Aug 08 2024 Nieves Montero <nmontero@redhat.com> - 1.81.2-1
+- Update to 1.81.2
+
 * Thu Jul 18 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.81.1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_41_Mass_Rebuild
 
