@@ -1,10 +1,10 @@
 %global glib2_version 2.66.0
 %global gobject_introspection_version 1.66.0
-%global mozjs115_version 115.7.0
+%global mozjs115_version 115.15.0
 
 Name:           gjs
 Version:        1.78.5
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -94,6 +94,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Mon Sep 02 2024 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.78.5-2
+- Rebuild against mozjs115-115.15.0-1
+
 * Tue May 14 2024 David King <amigadave@amigadave.com> - 1.78.5-1
 - Update to 1.78.5
 
