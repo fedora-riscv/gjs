@@ -3,7 +3,7 @@
 %global mozjs128_version 128.1
 
 Name:           gjs
-Version:        1.81.2
+Version:        1.81.90
 Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
@@ -98,6 +98,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Mon Sep 02 2024 David King <amigadave@amigadave.com> - 1.81.90-1
+- Update to 1.81.90
+
 * Thu Aug 08 2024 Nieves Montero <nmontero@redhat.com> - 1.81.2-1
 - Update to 1.81.2
 
