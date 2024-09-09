@@ -16,6 +16,8 @@ Summary:        Javascript Bindings for GNOME
 License:        MIT AND BSD-3-Clause AND (MIT OR LGPL-2.0-or-later) AND (MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later)
 URL:            https://wiki.gnome.org/Projects/Gjs
 Source0:        https://download.gnome.org/sources/%{name}/1.81/%{name}-%{version}.tar.xz
+# https://gitlab.gnome.org/GNOME/gjs/-/issues/642
+Patch:          gjs-1.81.90-i686-test-giargument.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  meson
