@@ -3,7 +3,7 @@
 %global mozjs128_version 128.1
 
 Name:           gjs
-Version:        1.81.90
+Version:        1.82.0
 Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
@@ -15,9 +15,7 @@ Summary:        Javascript Bindings for GNOME
 # modules/script/tweener/equations.js is BSD-3-Clause
 License:        MIT AND BSD-3-Clause AND (MIT OR LGPL-2.0-or-later) AND (MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later)
 URL:            https://wiki.gnome.org/Projects/Gjs
-Source0:        https://download.gnome.org/sources/%{name}/1.81/%{name}-%{version}.tar.xz
-# https://gitlab.gnome.org/GNOME/gjs/-/issues/642
-Patch:          gjs-1.81.90-i686-test-giargument.patch
+Source0:        https://download.gnome.org/sources/%{name}/1.82/%{name}-%{version}.tar.xz
 
 BuildRequires:  gcc-c++
 BuildRequires:  meson
@@ -100,6 +98,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Wed Sep 18 2024 nmontero <nmontero@redhat.com> - 1.82.0-1
+- Update to 1.82.0
+
 * Mon Sep 02 2024 David King <amigadave@amigadave.com> - 1.81.90-1
 - Update to 1.81.90
 
