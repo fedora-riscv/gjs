@@ -3,8 +3,8 @@
 %global mozjs128_version 128.5.1
 
 Name:           gjs
-Version:        1.82.1
-Release:        3%{?dist}
+Version:        1.82.3
+Release:        1%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -99,6 +99,9 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Tue Apr 15 2025 nmontero <nmontero@redhat.com> - 1.82.3-1
+- Update to 1.82.3
+
 * Wed Dec 11 2024 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.82.1-3
 - Rebuild against mozjs128-128.5.1-1
 
