@@ -4,7 +4,7 @@
 
 Name:           gjs
 Version:        1.84.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
@@ -104,6 +104,10 @@ the functionality of the installed gjs package.
 %{_datadir}/installed-tests/
 
 %changelog
+* Thu Jul 10 2025 Frantisek Zatloukal <fzatlouk@redhat.com> - 1.84.2-2
+- Rebuild against mozjs128-128.11.0-1
+- s390x fixes
+
 * Mon Apr 14 2025 nmontero <nmontero@redhat.com> - 1.84.2-1
 - Update to 1.84.2
 
