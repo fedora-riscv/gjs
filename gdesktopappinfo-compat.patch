@@ -1,0 +1,492 @@
+From 920954ee6cb9a08b72a9ab3e48fd4f0acbfb36b9 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Marco=20Trevisan=20=28Trevi=C3=B1o=29?= <mail@3v1n0.net>
+Date: Tue, 19 Aug 2025 00:56:41 +0200
+Subject: [PATCH 1/5] installed-tests/testGDBus: Remove compatibility code for
+ older GLib
+
+We already depend on GLib 2.85
+---
+ installed-tests/js/testGDBus.js | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
+
+diff --git a/installed-tests/js/testGDBus.js b/installed-tests/js/testGDBus.js
+index 8a82779e..b73b94c1 100644
+--- a/installed-tests/js/testGDBus.js
++++ b/installed-tests/js/testGDBus.js
+@@ -1,17 +1,7 @@
+ // SPDX-License-Identifier: MIT OR LGPL-2.0-or-later
+ // SPDX-FileCopyrightText: 2008 litl, LLC
+ 
+-const {Gio, GjsTestTools, GLib} = imports.gi;
+-
+-// Adapter for compatibility with pre-GLib-2.80
+-let GioUnix;
+-if (imports.gi.versions.GioUnix === '2.0') {
+-    GioUnix = imports.gi.GioUnix;
+-} else {
+-    GioUnix = {
+-        InputStream: Gio.UnixInputStream,
+-    };
+-}
++const {Gio, GjsTestTools, GLib, GioUnix} = imports.gi;
+ 
+ /* The methods list with their signatures.
+  *
+-- 
+2.51.0
+
+
+From 11505e2ef586e7c3ac92c64ec069580589395270 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Marco=20Trevisan=20=28Trevi=C3=B1o=29?= <mail@3v1n0.net>
+Date: Tue, 19 Aug 2025 01:53:11 +0200
+Subject: [PATCH 2/5] overrides/Gio: Add wrappers for platform-specific Gio
+ functions
+
+GLib will not expose anymore platform specific functions in Gio
+namespace as it used to do when GI Repository 1.0 was used, in order to
+keep retro-compatibility in gjs applications, generate wrappers for
+Gio platform-specific definitions that we used to provide inside the
+main Gio object, but warn the users of these APIs that they should
+migrate to GioUnix or GioWin32 instead.
+---
+ installed-tests/js/testGio.js | 85 +++++++++++++++++++++++++++++++++++
+ modules/core/overrides/Gio.js | 35 +++++++++++++++
+ 2 files changed, 120 insertions(+)
+
+diff --git a/installed-tests/js/testGio.js b/installed-tests/js/testGio.js
+index 9e53360b..ba3cfd17 100644
+--- a/installed-tests/js/testGio.js
++++ b/installed-tests/js/testGio.js
+@@ -4,6 +4,11 @@
+ 
+ const {GLib, Gio, GObject} = imports.gi;
+ 
++let GioUnix;
++try {
++    GioUnix = imports.gi.GioUnix;
++} catch {}
++
+ const Foo = GObject.registerClass({
+     Properties: {
+         boolval: GObject.ParamSpec.boolean('boolval', '', '',
+@@ -390,6 +395,86 @@ describe('Gio.FileEnumerator overrides', function () {
+     });
+ });
+ 
++describe('Gio.DesktopAppInfo fallback', function () {
++    let writerFunc;
++    let keyFile;
++    const desktopFileContent = `[Desktop Entry]
++Version=1.0
++Type=Application
++Name=Some Application
++Exec=${GLib.find_program_in_path('sh')}
++`;
++    beforeAll(function () {
++        // Set up log writer for tests to override
++        writerFunc = jasmine.createSpy('parsed writer func');
++        const writerFuncWrapper = jasmine.createSpy('log writer func', (level, fields) => {
++            const decoder = new TextDecoder('utf-8');
++            const domain = decoder.decode(fields?.GLIB_DOMAIN);
++            const message = `${decoder.decode(fields?.MESSAGE)}`;
++            if (level < GLib.LogLevelFlags.LEVEL_WARNING) {
++                level |= GLib.LogLevelFlags.FLAG_RECURSION;
++                GLib.log_default_handler(domain, level, `${message}\n`, null);
++            }
++            writerFunc(domain, level, message);
++            return GLib.LogWriterOutput.HANDLED;
++        });
++        writerFuncWrapper.and.callThrough();
++        GLib.log_set_writer_func(writerFuncWrapper);
++
++        keyFile = new GLib.KeyFile();
++        keyFile.load_from_data(desktopFileContent, desktopFileContent.length,
++            GLib.KeyFileFlags.NONE);
++    });
++
++    afterAll(function () {
++        GLib.log_set_writer_default();
++    });
++
++    beforeEach(function () {
++        if (!GioUnix)
++            pending('Not supported platform');
++
++        writerFunc.calls.reset();
++    });
++
++    it('can be created using GioUnix', function () {
++        expect(GioUnix.DesktopAppInfo.new_from_keyfile(keyFile)).not.toBeNull();
++        expect(writerFunc).not.toHaveBeenCalled();
++    });
++
++    it('can be created using Gio wrapper', function () {
++        expect(Gio.DesktopAppInfo.new_from_keyfile(keyFile)).not.toBeNull();
++        expect(writerFunc).toHaveBeenCalledWith('Gjs-Console',
++            GLib.LogLevelFlags.LEVEL_WARNING,
++            'Gio.DesktopAppInfo is deprecated, please use GioUnix.DesktopAppInfo instead');
++
++        writerFunc.calls.reset();
++        expect(Gio.DesktopAppInfo.new_from_keyfile(keyFile)).not.toBeNull();
++        expect(writerFunc).not.toHaveBeenCalled();
++    });
++
++    describe('provides platform-independent functions', function () {
++        [Gio, GioUnix].forEach(ns => it(`when created from ${ns.__name__}`, function () {
++            if (!requiredVersion)
++                pending('Installed Gio is not new enough for this test');
++
++            const appInfo = ns.DesktopAppInfo.new_from_keyfile(keyFile);
++            expect(appInfo.get_name()).toBe('Some Application');
++        }));
++    });
++
++    describe('provides unix-only functions', function () {
++        [Gio, GioUnix].forEach(ns => it(`when created from ${ns.__name__}`, function () {
++            if (!requiredVersion)
++                pending('Installed Gio is not new enough for this test');
++
++            const appInfo = ns.DesktopAppInfo.new_from_keyfile(keyFile);
++            expect(appInfo.has_key('Name')).toBeTrue();
++            expect(appInfo.get_string('Name')).toBe('Some Application');
++        }));
++    });
++});
++
+ describe('Non-introspectable file attribute overrides', function () {
+     let numExpectedWarnings, file, info;
+     const flags = [Gio.FileQueryInfoFlags.NONE, null];
+diff --git a/modules/core/overrides/Gio.js b/modules/core/overrides/Gio.js
+index 7519d3a3..32a6afcc 100644
+--- a/modules/core/overrides/Gio.js
++++ b/modules/core/overrides/Gio.js
+@@ -479,9 +479,44 @@ function _warnNotIntrospectable(funcName, replacement) {
+ 
+ function _init() {
+     Gio = this;
++    let GioPlatform = {};
+ 
+     Gio.Application.prototype.runAsync = GLib.MainLoop.prototype.runAsync;
+ 
++    // Redefine Gio functions with platform-specific implementations to be
++    // backward compatible with gi-repository 1.0, however when possible we
++    // notify a deprecation warning, to ensure that the surrounding code is
++    // updated.
++    try {
++        GioPlatform = imports.gi.GioUnix;
++    } catch {
++        try {
++            GioPlatform = imports.gi.GioWin32;
++        } catch {}
++    }
++
++    Object.entries(Object.getOwnPropertyDescriptors(GioPlatform)).forEach(([prop, desc]) => {
++        if (Object.hasOwn(Gio, prop)) {
++            console.debug(`Gio already contains property ${prop}`);
++            Gio[prop] = GioPlatform[prop];
++            return;
++        }
++
++        const newDesc = {
++            enumerable: true,
++            configurable: false,
++            get() {
++                if (!newDesc._deprecationWarningDone) {
++                    console.warn(`Gio.${prop} is deprecated, please use ` +
++                        `${GioPlatform.__name__}.${prop} instead`);
++                    newDesc._deprecationWarningDone = true;
++                }
++                return desc.get?.() ?? desc.value;
++            },
++        };
++        Object.defineProperty(Gio, prop, newDesc);
++    });
++
+     Gio.DBus = {
+         // Namespace some functions
+         get: Gio.bus_get,
+-- 
+2.51.0
+
+
+From 419bc35925fbad283b06c2939c1bbb428c02fba0 Mon Sep 17 00:00:00 2001
+From: Philip Chimento <philip.chimento@gmail.com>
+Date: Mon, 26 Feb 2024 23:46:58 -0800
+Subject: [PATCH 3/5] Add JS API wrapping warn_deprecated_once_per_callsite
+
+Expose it in the print module
+---
+ modules/print.cpp | 56 ++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 55 insertions(+), 1 deletion(-)
+
+diff --git a/modules/print.cpp b/modules/print.cpp
+index 7e0504f8..09b49dbb 100644
+--- a/modules/print.cpp
++++ b/modules/print.cpp
+@@ -5,7 +5,11 @@
+ 
+ #include <config.h>
+ 
++#include <stddef.h>  // for size_t
++#include <stdint.h>
++
+ #include <string>
++#include <vector>
+ 
+ #include <glib.h>
+ 
+@@ -21,6 +25,7 @@
+ #include <js/Value.h>
+ #include <jsapi.h>  // for JS_NewPlainObject
+ 
++#include "gjs/deprecation.h"
+ #include "gjs/global.h"
+ #include "gjs/jsapi-util.h"
+ #include "gjs/macros.h"
+@@ -182,6 +187,46 @@ static bool get_pretty_print_function(JSContext*, unsigned argc,
+     return true;
+ }
+ 
++GJS_JSAPI_RETURN_CONVENTION
++static bool warn_deprecated_once_per_callsite(JSContext* cx, unsigned argc,
++                                              JS::Value* vp) {
++    JS::CallArgs args = JS::CallArgsFromVp(argc, vp);
++
++    g_assert(args.length() >= 1 &&
++             "warnDeprecatedOncePerCallsite takes at least 1 argument");
++
++    g_assert(
++        args[0].isInt32() &&
++        "warnDeprecatedOncePerCallsite argument 1 must be a message ID number");
++    int32_t message_id = args[0].toInt32();
++    g_assert(
++        message_id >= 0 &&
++        uint32_t(message_id) < GjsDeprecationMessageId::LastValue &&
++        "warnDeprecatedOncePerCallsite argument 1 must be a message ID number");
++
++    if (args.length() == 1) {
++        _gjs_warn_deprecated_once_per_callsite(
++            cx, GjsDeprecationMessageId(message_id));
++        return true;
++    }
++
++    std::vector<std::string> format_args;
++    for (size_t ix = 1; ix < args.length(); ix++) {
++        g_assert(args[ix].isString() &&
++                 "warnDeprecatedOncePerCallsite subsequent arguments must be "
++                 "strings");
++        JS::RootedString v_format_arg{cx, args[ix].toString()};
++        JS::UniqueChars format_arg = JS_EncodeStringToUTF8(cx, v_format_arg);
++        if (!format_arg)
++            return false;
++        format_args.emplace_back(format_arg.get());
++    }
++
++    _gjs_warn_deprecated_once_per_callsite(
++        cx, GjsDeprecationMessageId(message_id), format_args);
++    return true;
++}
++
+ // clang-format off
+ static constexpr JSFunctionSpec funcs[] = {
+     JS_FN("log", gjs_log, 1, GJS_MODULE_PROP_FLAGS),
+@@ -190,7 +235,15 @@ static constexpr JSFunctionSpec funcs[] = {
+     JS_FN("printerr", gjs_printerr, 0, GJS_MODULE_PROP_FLAGS),
+     JS_FN("setPrettyPrintFunction", set_pretty_print_function, 1, GJS_MODULE_PROP_FLAGS),
+     JS_FN("getPrettyPrintFunction", get_pretty_print_function, 1, GJS_MODULE_PROP_FLAGS),
++    JS_FN("warnDeprecatedOncePerCallsite", warn_deprecated_once_per_callsite, 1,
++        GJS_MODULE_PROP_FLAGS),
+     JS_FS_END};
++
++static constexpr JSPropertySpec props[] = {
++    JSPropertySpec::int32Value("PLATFORM_SPECIFIC_TYPELIB",
++        GJS_MODULE_PROP_FLAGS,
++        GjsDeprecationMessageId::PlatformSpecificTypelib),
++    JS_PS_END};
+ // clang-format on
+ 
+ bool gjs_define_print_stuff(JSContext* context,
+@@ -198,5 +251,6 @@ bool gjs_define_print_stuff(JSContext* context,
+     module.set(JS_NewPlainObject(context));
+     if (!module)
+         return false;
+-    return JS_DefineFunctions(context, module, funcs);
++    return JS_DefineFunctions(context, module, funcs) &&
++           JS_DefineProperties(context, module, props);
+ }
+-- 
+2.51.0
+
+
+From 3f6ddc24cdabe7f462dfcc2c5fadddc9db46cb96 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Marco=20Trevisan=20=28Trevi=C3=B1o=29?= <mail@3v1n0.net>
+Date: Tue, 26 Aug 2025 04:17:10 +0200
+Subject: [PATCH 4/5] overrides/Gio: Use print's warnDeprecatedOncePerCallsite
+ to warn
+
+Re-use the C definition to warn when using a deprecated namespace
+instead of doing the same in pure JS.
+---
+ installed-tests/js/testGio.js | 51 +++++++++++++++--------------------
+ modules/core/overrides/Gio.js | 13 ++++-----
+ 2 files changed, 26 insertions(+), 38 deletions(-)
+
+diff --git a/installed-tests/js/testGio.js b/installed-tests/js/testGio.js
+index ba3cfd17..c2e4f876 100644
+--- a/installed-tests/js/testGio.js
++++ b/installed-tests/js/testGio.js
+@@ -396,7 +396,11 @@ describe('Gio.FileEnumerator overrides', function () {
+ });
+ 
+ describe('Gio.DesktopAppInfo fallback', function () {
+-    let writerFunc;
++    const requiredVersion =
++        GLib.MAJOR_VERSION > 2 ||
++            (GLib.MAJOR_VERSION === 2 &&
++                (GLib.MINOR_VERSION > 85 ||
++                    GLib.MINOR_VERSION === 85 && GLib.MICRO_VERSION >= 5));
+     let keyFile;
+     const desktopFileContent = `[Desktop Entry]
+ Version=1.0
+@@ -405,52 +409,39 @@ Name=Some Application
+ Exec=${GLib.find_program_in_path('sh')}
+ `;
+     beforeAll(function () {
+-        // Set up log writer for tests to override
+-        writerFunc = jasmine.createSpy('parsed writer func');
+-        const writerFuncWrapper = jasmine.createSpy('log writer func', (level, fields) => {
+-            const decoder = new TextDecoder('utf-8');
+-            const domain = decoder.decode(fields?.GLIB_DOMAIN);
+-            const message = `${decoder.decode(fields?.MESSAGE)}`;
+-            if (level < GLib.LogLevelFlags.LEVEL_WARNING) {
+-                level |= GLib.LogLevelFlags.FLAG_RECURSION;
+-                GLib.log_default_handler(domain, level, `${message}\n`, null);
+-            }
+-            writerFunc(domain, level, message);
+-            return GLib.LogWriterOutput.HANDLED;
+-        });
+-        writerFuncWrapper.and.callThrough();
+-        GLib.log_set_writer_func(writerFuncWrapper);
+-
+         keyFile = new GLib.KeyFile();
+         keyFile.load_from_data(desktopFileContent, desktopFileContent.length,
+             GLib.KeyFileFlags.NONE);
+     });
+ 
+-    afterAll(function () {
+-        GLib.log_set_writer_default();
+-    });
+-
+     beforeEach(function () {
+         if (!GioUnix)
+             pending('Not supported platform');
+ 
+-        writerFunc.calls.reset();
++        if (!requiredVersion)
++            pending('Installed Gio is not new enough for this test');
+     });
+ 
++    function expectDeprecationWarning(testFunction) {
++        if (!requiredVersion)
++            pending('Installed Gio is not new enough for this test');
++
++        GLib.test_expect_message('Gjs', GLib.LogLevelFlags.LEVEL_WARNING,
++            '*Gio.DesktopAppInfo has been moved to a separate platform-specific library. ' +
++            'Please update your code to use GioUnix.DesktopAppInfo instead*');
++        testFunction();
++        GLib.test_assert_expected_messages_internal('Gjs', 'testGio.js', 0,
++            'Gio.DesktopAppInfo expectWarnsOnNewerGio');
++    }
++
+     it('can be created using GioUnix', function () {
+         expect(GioUnix.DesktopAppInfo.new_from_keyfile(keyFile)).not.toBeNull();
+-        expect(writerFunc).not.toHaveBeenCalled();
+     });
+ 
+     it('can be created using Gio wrapper', function () {
++        expectDeprecationWarning(() =>
++            expect(Gio.DesktopAppInfo.new_from_keyfile(keyFile)).not.toBeNull());
+         expect(Gio.DesktopAppInfo.new_from_keyfile(keyFile)).not.toBeNull();
+-        expect(writerFunc).toHaveBeenCalledWith('Gjs-Console',
+-            GLib.LogLevelFlags.LEVEL_WARNING,
+-            'Gio.DesktopAppInfo is deprecated, please use GioUnix.DesktopAppInfo instead');
+-
+-        writerFunc.calls.reset();
+-        expect(Gio.DesktopAppInfo.new_from_keyfile(keyFile)).not.toBeNull();
+-        expect(writerFunc).not.toHaveBeenCalled();
+     });
+ 
+     describe('provides platform-independent functions', function () {
+diff --git a/modules/core/overrides/Gio.js b/modules/core/overrides/Gio.js
+index 32a6afcc..e5911cd9 100644
+--- a/modules/core/overrides/Gio.js
++++ b/modules/core/overrides/Gio.js
+@@ -4,6 +4,7 @@
+ var GLib = imports.gi.GLib;
+ var GjsPrivate = imports.gi.GjsPrivate;
+ var Signals = imports.signals;
++const {warnDeprecatedOncePerCallsite, PLATFORM_SPECIFIC_TYPELIB} = imports._print;
+ var Gio;
+ 
+ // Ensures that a Gio.UnixFDList being passed into or out of a DBus method with
+@@ -502,19 +503,15 @@ function _init() {
+             return;
+         }
+ 
+-        const newDesc = {
++        Object.defineProperty(Gio, prop, {
+             enumerable: true,
+             configurable: false,
+             get() {
+-                if (!newDesc._deprecationWarningDone) {
+-                    console.warn(`Gio.${prop} is deprecated, please use ` +
+-                        `${GioPlatform.__name__}.${prop} instead`);
+-                    newDesc._deprecationWarningDone = true;
+-                }
++                warnDeprecatedOncePerCallsite(PLATFORM_SPECIFIC_TYPELIB,
++                    `Gio.${prop}`, `${GioPlatform.__name__}.${prop}`);
+                 return desc.get?.() ?? desc.value;
+             },
+-        };
+-        Object.defineProperty(Gio, prop, newDesc);
++        });
+     });
+ 
+     Gio.DBus = {
+-- 
+2.51.0
+
+
+From c4ce0428a927ee7760c888508741c609aca1d14a Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Marco=20Trevisan=20=28Trevi=C3=B1o=29?= <mail@3v1n0.net>
+Date: Fri, 29 Aug 2025 15:40:43 +0200
+Subject: [PATCH 5/5] gi/repo: Do not manual loading of platform-specific Gio
+ namespace
+
+This will be handled by GLib upstream now.
+
+See: https://gitlab.gnome.org/GNOME/glib/-/merge_requests/4761
+---
+ gi/repo.cpp | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/gi/repo.cpp b/gi/repo.cpp
+index 0aae278a..9594452c 100644
+--- a/gi/repo.cpp
++++ b/gi/repo.cpp
+@@ -582,7 +582,11 @@ Maybe<GI::AutoRegisteredTypeInfo> gjs_lookup_gtype(const GI::Repository& repo,
+     if (!retval)
+         return {};
+ 
+-#if GLIB_CHECK_VERSION(2, 79, 2) && (defined(G_OS_UNIX) || defined(G_OS_WIN32))
++#if GLIB_CHECK_VERSION(2, 85, 5)
++    return retval;
++#endif  // GLib >= 2.85.5
++
++#if (defined(G_OS_UNIX) || defined(G_OS_WIN32))
+ #    ifdef G_OS_UNIX
+     static const char* c_prefix = "GUnix";
+     static const char* new_ns = "GioUnix";
+-- 
+2.51.0
+
