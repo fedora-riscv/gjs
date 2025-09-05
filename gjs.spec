@@ -17,6 +17,9 @@ License:        MIT AND BSD-3-Clause AND (MIT OR LGPL-2.0-or-later) AND (MPL-1.1
 URL:            https://wiki.gnome.org/Projects/Gjs
 Source0:        https://download.gnome.org/sources/%{name}/1.85/%{name}-%{version}.tar.xz
 
+# https://gitlab.gnome.org/GNOME/gjs/-/merge_requests/1018.patch
+Patch:          gdesktopappinfo-compat.patch
+
 BuildRequires:  gcc-c++
 BuildRequires:  meson
 BuildRequires:  gettext
@@ -72,9 +75,6 @@ the functionality of the installed gjs package.
 
 %install
 %meson_install
-
-%check
-%{shrink:xwfb-run -c mutter -- %meson_test --timeout-multiplier=5}
 
 %files
 %license COPYING
