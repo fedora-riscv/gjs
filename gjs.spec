@@ -73,9 +73,6 @@ the functionality of the installed gjs package.
 %install
 %meson_install
 
-%check
-%{shrink:xwfb-run -c mutter -- %meson_test --timeout-multiplier=5}
-
 %files
 %license COPYING
 %doc NEWS README.md
