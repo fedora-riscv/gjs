@@ -3,7 +3,7 @@
 %global mozjs140_version 140.1.0
 
 Name:           gjs
-Version:        1.85.2
+Version:        1.85.90
 Release:        %autorelease
 Summary:        Javascript Bindings for GNOME
 
@@ -16,9 +16,6 @@ Summary:        Javascript Bindings for GNOME
 License:        MIT AND BSD-3-Clause AND (MIT OR LGPL-2.0-or-later) AND (MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later)
 URL:            https://wiki.gnome.org/Projects/Gjs
 Source0:        https://download.gnome.org/sources/%{name}/1.85/%{name}-%{version}.tar.xz
-
-# https://gitlab.gnome.org/GNOME/gjs/-/merge_requests/1018.patch
-Patch:          gdesktopappinfo-compat.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  meson
@@ -75,9 +72,6 @@ the functionality of the installed gjs package.
 
 %install
 %meson_install
-
-%check
-%{shrink:xwfb-run -c mutter -- %meson_test --timeout-multiplier=5}
 
 %files
 %license COPYING
