@@ -4,7 +4,7 @@
 
 Name:           gjs
 Version:        1.85.2
-Release:        2%{?dist}
+Release:        %autorelease
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
