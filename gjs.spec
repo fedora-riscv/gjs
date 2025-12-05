@@ -2,9 +2,17 @@
 %global gobject_introspection_version 1.72.0
 %global mozjs140_version 140.1.0
 
+%ifarch riscv64
+# The debuginfo failed to read on riscv64
+# Disable automatic creation of compressed debug packages (dwz/debugedit)
+# This prevents the Bad string pointer index error.
+%define debug_package %{nil}
+%define __debug_install_post %{nil}
+%endif
+
 Name:           gjs
 Version:        1.86.0
-Release:        %autorelease
+Release:        %autorelease -e rv64
 Summary:        Javascript Bindings for GNOME
 
 # The following files contain code from Mozilla which
